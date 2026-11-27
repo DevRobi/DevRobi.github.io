@@ -1,0 +1,1 @@
+{"total":1,"items":[{"check":"stale_ticker","severity":"warning","message":"newest share count is 2026-04-30 (208 days old)","cik":"0000906163","ticker":"NVR","details":{"last_date":"2026-04-30","age_days":208}}]}

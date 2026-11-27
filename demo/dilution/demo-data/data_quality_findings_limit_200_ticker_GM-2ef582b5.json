@@ -1,0 +1,1 @@
+{"total":1,"items":[{"check":"stale_ticker","severity":"warning","message":"newest share count is 2026-04-17 (221 days old)","cik":"0001467858","ticker":"GM","details":{"last_date":"2026-04-17","age_days":221}}]}

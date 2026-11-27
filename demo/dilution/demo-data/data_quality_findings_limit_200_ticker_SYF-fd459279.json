@@ -1,0 +1,1 @@
+{"total":2,"items":[{"check":"history_invalid_shares","severity":"error","message":"shares=0 on 2013-12-31 (10-Q)","cik":"0001601712","ticker":"SYF","details":{"ids":[203337]}},{"check":"stale_ticker","severity":"warning","message":"newest share count is 2026-04-17 (221 days old)","cik":"0001601712","ticker":"SYF","details":{"last_date":"2026-04-17","age_days":221}}]}

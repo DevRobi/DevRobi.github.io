@@ -1,0 +1,9 @@
+1:"$Sreact.fragment"
+2:I[47257,["/demo/dilution/_next/static/chunks/ff1a16fafef87110.js","/demo/dilution/_next/static/chunks/6153d1a363729c2c.js"],"ClientPageRoot"]
+3:I[98714,["/demo/dilution/_next/static/chunks/9ddbf5da15205f91.js","/demo/dilution/_next/static/chunks/2f25bbf146b9b96a.js","/demo/dilution/_next/static/chunks/15521eb96940a0c6.js","/demo/dilution/_next/static/chunks/7b9abe548a4e8f33.js","/demo/dilution/_next/static/chunks/f6a1a803ba3972f0.js","/demo/dilution/_next/static/chunks/754de85bec2e4f14.js","/demo/dilution/_next/static/chunks/26bca2d1d8794b98.js"],"default"]
+6:I[97367,["/demo/dilution/_next/static/chunks/ff1a16fafef87110.js","/demo/dilution/_next/static/chunks/6153d1a363729c2c.js"],"OutletBoundary"]
+7:"$Sreact.suspense"
+0:{"buildId":"RI9Rx0mp-_-ipb_xBVNll","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{"symbol":"GM"},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/demo/dilution/_next/static/chunks/754de85bec2e4f14.js","async":true}],["$","script","script-1",{"src":"/demo/dilution/_next/static/chunks/26bca2d1d8794b98.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+4:{}
+5:"$0:rsc:props:children:0:props:serverProvidedParams:params"
+8:null

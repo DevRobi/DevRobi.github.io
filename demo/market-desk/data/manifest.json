@@ -1,0 +1,20 @@
+{
+  "as_of": "2026-11-25",
+  "exported_at": "2026-11-27T16:55:58",
+  "rows": {
+    "prices": 255426,
+    "macro_obs": 126393,
+    "macro_meta": 79,
+    "check_results": 9,
+    "ingest_log": 3
+  },
+  "symbols": 101,
+  "fred_series": 79,
+  "bytes": {
+    "prices.parquet": 2208978,
+    "macro_obs.parquet": 649844,
+    "macro_meta.parquet": 8781,
+    "check_results.parquet": 5094,
+    "ingest_log.parquet": 5510
+  }
+}

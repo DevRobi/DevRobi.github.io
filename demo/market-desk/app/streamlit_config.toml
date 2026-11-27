@@ -1,0 +1,23 @@
+[server]
+headless = true
+runOnSave = false
+
+[theme]
+base = "dark"
+primaryColor = "#60A5FA"
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#1E293B"
+textColor = "#F1F5F9"
+borderColor = "#334155"
+showWidgetBorder = true
+baseRadius = "6px"
+font = "Inter, sans-serif"
+codeFont = "JetBrains Mono, monospace"
+baseFontSize = 14
+greenColor = "#34D399"
+redColor = "#F87171"
+yellowColor = "#FBBF24"
+blueColor = "#60A5FA"
+
+[client]
+toolbarMode = "minimal"

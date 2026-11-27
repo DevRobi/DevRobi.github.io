@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Market Desk · live snapshot</title>
+  <meta name="description" content="Market Desk, a Streamlit dashboard, running in your browser on a frozen data snapshot (as of 2026-11-25)." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2360A5FA' d='M3 17l5-6 4 4 6-8 3 3v8H3z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.2/build/stlite.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+  <style>
+    html, body { margin: 0; background: #0F172A; color: #F1F5F9; font-family: Inter, system-ui, sans-serif; }
+    #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             gap: 10px; text-align: center; padding: 16px; z-index: -1; }
+    #boot small { color: #94A3B8; max-width: 34em; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div id="boot">
+    <strong>Starting Market Desk in your browser…</strong>
+    <small>Python, pandas and Streamlit load via WebAssembly (Pyodide). The first visit takes 10&ndash;30 seconds;
+      after that the browser cache makes it quicker. Data is a frozen snapshot as of 2026-11-25.</small>
+  </div>
+  <div id="root"></div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.2/build/stlite.js";
+    const files = {
+      "dashboard/app.py": "./app/dashboard/app.py?v=c95778eb00",
+      "dashboard/common.py": "./app/dashboard/common.py?v=bd433b3b98",
+      "dashboard/app_pages/data_health.py": "./app/dashboard/app_pages/data_health.py?v=03f40881c6",
+      "dashboard/app_pages/equity_desk.py": "./app/dashboard/app_pages/equity_desk.py?v=eca5728c5f",
+      "dashboard/app_pages/macro_pack.py": "./app/dashboard/app_pages/macro_pack.py?v=eccee48186",
+      "dashboard/app_pages/portfolio.py": "./app/dashboard/app_pages/portfolio.py?v=d4cdb0b958",
+      "marketdesk/__init__.py": "./app/marketdesk/__init__.py?v=61e8ac5cdf",
+      "marketdesk/__main__.py": "./app/marketdesk/__main__.py?v=9857025880",
+      "marketdesk/analytics.py": "./app/marketdesk/analytics.py?v=2d41637f7c",
+      "marketdesk/book.py": "./app/marketdesk/book.py?v=9f093b2dad",
+      "marketdesk/checks.py": "./app/marketdesk/checks.py?v=9bd8493eab",
+      "marketdesk/clean.py": "./app/marketdesk/clean.py?v=6e024cf086",
+      "marketdesk/config.py": "./app/marketdesk/config.py?v=f915fa38f3",
+      "marketdesk/fred.py": "./app/marketdesk/fred.py?v=bb171fcb7f",
+      "marketdesk/ingest.py": "./app/marketdesk/ingest.py?v=0a6d68c8a4",
+      "marketdesk/macro.py": "./app/marketdesk/macro.py?v=1836c47a17",
+      "marketdesk/report.py": "./app/marketdesk/report.py?v=0e9ba6fe5c",
+      "marketdesk/snapshot.py": "./app/marketdesk/snapshot.py?v=0887eae756",
+      "marketdesk/store.py": "./app/marketdesk/store.py?v=e2494cc483",
+      "config/macro.yaml": "./app/config/macro.yaml?v=ec24eb23bb",
+      "config/universe.yaml": "./app/config/universe.yaml?v=f580a92dcd",
+      "config/positions.csv": "./app/config/positions.csv?v=b9dd532d59",
+      "config/watchlist.csv": "./app/config/watchlist.csv?v=ead9abb520",
+      ".streamlit/config.toml": "./app/streamlit_config.toml?v=7cc221b641",
+      "snapshot/check_results.parquet": "./data/check_results.parquet?v=2311b88347",
+      "snapshot/ingest_log.parquet": "./data/ingest_log.parquet?v=0b61e0ba3c",
+      "snapshot/macro_meta.parquet": "./data/macro_meta.parquet?v=1574651298",
+      "snapshot/macro_obs.parquet": "./data/macro_obs.parquet?v=2fb64a44e1",
+      "snapshot/prices.parquet": "./data/prices.parquet?v=d131aba8d4",
+      "snapshot/manifest.json": "./data/manifest.json?v=061f66b38e"
+    };
+    mount(
+      {
+        entrypoint: "dashboard/app.py",
+        requirements: ["pandas", "altair", "pyyaml"],
+        files: Object.fromEntries(Object.entries(files).map(([path, url]) => [path, { url }])),
+        streamlitConfig: { "client.toolbarMode": "minimal", "client.showErrorDetails": true },
+      },
+      document.getElementById("root"),
+    );
+  </script>
+</body>
+</html>

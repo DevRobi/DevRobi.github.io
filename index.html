@@ -3,307 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Robert Devenyi · Investing tools, built with AI</title>
-<meta name="description" content="Four equity research tools I built with AI: agentic valuation memos, SEC-based tear sheets, a dilution tracker and a morning market desk. Live snapshots and code.">
+<title>Robert Devenyi: equity research tools</title>
+<meta name="description" content="Four equity research tools I built: an agent that writes cited investment memos, SEC-based tear sheets, a dilution tracker and a morning market desk. Live snapshots and source code.">
 <style>
   :root {
-    --ink: #16181d; --muted: #5b6270; --faint: #8a909c; --rule: #e4e2dc;
-    --paper: #fbfaf7; --card: #ffffff; --accent: #1f4e8c; --accent-ink: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #555;
+    --rule: #ddd;
+    --link: #1a4d8f;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  header.top { border-bottom: 1px solid var(--rule); }
-  header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; font-size: 14px; }
-  header.top nav a { margin-left: 22px; color: var(--muted); text-decoration: none; }
-  header.top nav a:hover { color: var(--ink); }
-  .name { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); text-decoration: none; }
-
-  .hero { padding: 72px 0 40px; }
-  .hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 20px; max-width: 820px; }
-  .hero p.lede { font-size: 19px; color: var(--muted); max-width: 720px; margin: 0 0 28px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--rule); color: var(--ink); background: var(--card); }
-  .btn:hover { border-color: #c9c6bd; }
-  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  .btn.primary:hover { background: #183f73; }
-
-  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 8px 0 64px; border: 1px solid var(--rule); border-radius: 12px; background: var(--card); overflow: hidden; }
-  .flow a { padding: 18px 20px; text-decoration: none; color: var(--ink); border-right: 1px solid var(--rule); position: relative; }
-  .flow a:last-child { border-right: 0; }
-  .flow a:hover { background: #f6f5f1; }
-  .flow .step { font: 600 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
-  .flow .t { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 8px 0 4px; }
-  .flow .d { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
-
-  section.project { padding: 56px 0; border-top: 1px solid var(--rule); }
-  .phead { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
-  .kicker { font: 600 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 12px; }
-  h2 { font-family: var(--serif); font-size: 34px; font-weight: 600; line-height: 1.15; margin: 0 0 14px; }
-  .pitch { font-size: 17.5px; color: var(--ink); margin: 0 0 18px; }
-  ul.does { margin: 0 0 22px; padding-left: 18px; color: var(--muted); }
-  ul.does li { margin: 6px 0; }
-  ul.does b { color: var(--ink); font-weight: 600; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
-  .stat { background: var(--card); padding: 14px 16px; }
-  .stat .v { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.1; }
-  .stat .l { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-  .lesson { background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 14px 16px; font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
-  .lesson b { color: var(--ink); }
-  .stack { font: 12.5px/1.5 var(--mono); color: var(--faint); margin-bottom: 20px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-  .shots { display: grid; gap: 12px; }
-  .shots a { display: block; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #111; line-height: 0; }
-  .shots img { width: 100%; height: auto; display: block; transition: transform .25s ease; }
-  .shots a:hover img { transform: scale(1.015); }
-  .shots .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .cap { font-size: 12.5px; color: var(--faint); margin-top: 6px; line-height: 1.4; }
-
-  section.checks { padding: 56px 0; border-top: 1px solid var(--rule); }
-  .checks h2 { margin-bottom: 8px; }
-  .checks .sub { color: var(--muted); margin: 0 0 24px; max-width: 700px; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .note { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; font-size: 14.5px; color: var(--muted); }
-  .note .n { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.1; margin-bottom: 6px; }
-  .how { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 56px 0; border-top: 1px solid var(--rule); }
-  .how p { color: var(--muted); margin: 0 0 12px; }
-  footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; font-size: 13px; color: var(--faint); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-
-  /* lightbox */
-  .lb { position: fixed; inset: 0; background: rgba(10,12,16,.88); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 50; cursor: zoom-out; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.65 var(--serif); }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { color: #0d2f5c; }
+  .page { max-width: 760px; margin: 0 auto; padding: 64px 24px 80px; }
+  header h1 { font-size: 34px; font-weight: normal; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header .contact { font: 15px/1.5 var(--sans); color: var(--muted); margin: 0 0 32px; }
+  header .contact a { color: var(--muted); }
+  .intro p { margin: 0 0 16px; }
+  nav.toc { font: 15px/1.9 var(--sans); margin: 28px 0 0; padding: 18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  nav.toc ol { margin: 0; padding-left: 20px; }
+  nav.toc span { color: var(--muted); }
+  section { margin-top: 64px; }
+  h2 { font-size: 26px; font-weight: normal; margin: 0 0 4px; }
+  .links { font: 15px/1.6 var(--sans); margin: 0 0 20px; }
+  .links a { margin-right: 18px; }
+  section p { margin: 0 0 14px; }
+  section ul { margin: 0 0 18px; padding-left: 22px; }
+  section li { margin: 6px 0; }
+  figure { margin: 24px 0 10px; }
+  figure a { display: block; border: 1px solid var(--rule); line-height: 0; }
+  figure img { width: 100%; height: auto; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .pair figure { margin: 0; }
+  figcaption { font: 13.5px/1.45 var(--sans); color: var(--muted); margin-top: 8px; }
+  .stack { font: 14px/1.5 var(--sans); color: var(--muted); margin-top: 16px; }
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--rule); font: 14px/1.6 var(--sans); color: var(--muted); }
+  footer p { margin: 0 0 8px; }
+  .lb { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
   .lb.on { display: flex; }
-  .lb img { max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
-
-  @media (max-width: 860px) {
-    .phead, .how { grid-template-columns: 1fr; gap: 28px; }
-    .flow { grid-template-columns: 1fr 1fr; }
-    .flow a:nth-child(2) { border-right: 0; }
-    .flow a:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
-    .grid3 { grid-template-columns: 1fr; }
-    header.top nav a:not(.keep) { display: none; }
+  .lb img { max-width: 100%; max-height: 100%; }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .page { padding-top: 40px; }
+    .pair { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
+<div class="page">
 
-<header class="top">
-  <div class="wrap">
-    <a class="name" href="#">Robert Devenyi</a>
-    <nav>
-      <a href="#agentic-valuation">Agentic Valuation</a>
-      <a href="#tearsheets">Tear sheets</a>
-      <a href="#dilution">Dilution</a>
-      <a href="#market-desk">Market Desk</a>
-      <a class="keep" href="https://github.com/DevRobi">GitHub</a>
-    </nav>
-  </div>
+<header>
+  <h1>Robert Devenyi</h1>
+  <p class="contact">Carnegie Mellon University, AI with a business minor. <a href="mailto:rdevenyi@andrew.cmu.edu">rdevenyi@andrew.cmu.edu</a>, <a href="https://github.com/DevRobi">github.com/DevRobi</a></p>
 </header>
 
-<main class="wrap">
-  <section class="hero">
-    <h1>Equity research tools I built with AI, and the checks that make them trustworthy.</h1>
-    <p class="lede">I study AI at Carnegie Mellon, with a business minor in valuation and accounting, and I invest in equities with a fundamental, value-oriented process. These four tools are the process, turned into software: find ideas, value them, check the capital structure, and monitor the market every morning. Every project below has a working copy you can click through, the full code, and a note on what went wrong.</p>
-    <div class="chips">
-      <a class="btn primary" href="#agentic-valuation">See the projects</a>
-      <a class="btn" href="https://github.com/DevRobi">GitHub · DevRobi</a>
-      <a class="btn" href="mailto:rdevenyi@andrew.cmu.edu">rdevenyi@andrew.cmu.edu</a>
-    </div>
-  </section>
+<div class="intro">
+  <p>I invest in equities with a fundamental, value-oriented process, and I build software to make that process faster and more reliable. The four tools below cover it end to end: research and value a company from its filings, check the reported numbers, look at the capital structure, and follow the market each morning.</p>
+  <p>Each project links to a live snapshot, which is the actual application running in your browser on a frozen copy of its data, and to its source code.</p>
+</div>
 
-  <div class="flow">
-    <a href="#agentic-valuation"><div class="step">1 · Find and value</div><div class="t">Agentic Valuation</div><div class="d">An agent reads SEC filings and writes a cited memo with a Bear, Base and Bull DCF.</div></a>
-    <a href="#tearsheets"><div class="step">2 · Check the numbers</div><div class="t">Equity Tear Sheets</div><div class="d">One-page fundamentals from SEC XBRL, a valuation football field, 13F best ideas.</div></a>
-    <a href="#dilution"><div class="step">3 · Capital structure</div><div class="t">Dilution Tracker</div><div class="d">Share counts, buybacks and dilution for 3,400+ companies, extracted from filings.</div></a>
-    <a href="#market-desk"><div class="step">4 · Monitor daily</div><div class="t">Market Desk</div><div class="d">Morning equity desk, portfolio with moving averages, and a 137-chart macro book.</div></a>
+<nav class="toc">
+  <ol>
+    <li><a href="#agentic-equity-research">Agentic Equity Research</a> <span>an agent that reads SEC filings and writes cited investment memos</span></li>
+    <li><a href="#tearsheets">Equity Tear Sheets</a> <span>one-page fundamentals and valuation from XBRL filings</span></li>
+    <li><a href="#dilution">SEC Dilution Tracker</a> <span>share counts, buybacks and dilution for 3,400 companies</span></li>
+    <li><a href="#market-desk">Market Desk</a> <span>portfolio, watchlist and a 137-chart macro book</span></li>
+  </ol>
+</nav>
+
+<section id="agentic-equity-research">
+  <h2>Agentic Equity Research</h2>
+  <p class="links"><a href="demo/agentic-equity-research/">Live snapshot</a><a href="samples/TPB_memo.html">Sample memo (TPB)</a><a href="https://github.com/DevRobi/agentic-equity-research">Source code</a></p>
+  <p>Given a ticker, a Claude agent collects the company's SEC filings, reads each one into dated notes, runs follow-up searches and writes an eleven-section investment memo. Every quoted fact must match the downloaded filing word for word; quotes that cannot be found are rejected. The model chooses the operating drivers, such as units, pricing, margins, capital expenditure and dilution, and Python computes the valuation from them.</p>
+  <ul>
+    <li>A ten-year discounted cash flow model for bear, base and bull cases plus a no-improvement case, with forward P/E and EV/FCF three years out.</li>
+    <li>A question-and-answer page over every stored filing, where each answer cites the passage it relies on.</li>
+    <li>A weekly screen of about 500 quality businesses for price to free cash flow below ten times.</li>
+    <li>Research runs in parallel and takes about fifteen minutes per company. It runs on a Claude subscription through the command-line client, so a run has no per-call API cost.</li>
+  </ul>
+  <figure>
+    <a href="assets/img/av_results.jpg"><img src="assets/img/av_results.jpg" alt="Results table of researched companies with bear, base and bull values" loading="lazy"></a>
+    <figcaption>Researched companies ranked by base-case value against price. Selecting a row opens its memo.</figcaption>
+  </figure>
+  <div class="pair">
+    <figure><a href="assets/img/av_research.jpg"><img src="assets/img/av_research.jpg" alt="Research page" loading="lazy"></a><figcaption>Starting a research run.</figcaption></figure>
+    <figure><a href="assets/img/av_quality.jpg"><img src="assets/img/av_quality.jpg" alt="Quality screen" loading="lazy"></a><figcaption>Quality businesses below ten times free cash flow.</figcaption></figure>
   </div>
+  <p class="stack">Python, Claude, SQLite with full-text and vector search, SEC EDGAR, Streamlit, Altair. 367 tests.</p>
+</section>
 
-  <!-- 1 · Agentic Valuation -->
-  <section class="project" id="agentic-valuation">
-    <div class="phead">
-      <div>
-        <div class="kicker">Project 1 · Python, Claude, SQLite, Streamlit</div>
-        <h2>Agentic Valuation</h2>
-        <p class="pitch">A Claude agent collects a company's filings, reads each one into dated notes, and writes an 11-section investment memo. Every cited fact has to match the source text exactly. Python, not the model, does the valuation math.</p>
-        <ul class="does">
-          <li><b>Evidence-cited memos.</b> Quotes that are not found in the downloaded filing are rejected or labelled, so the memo cannot invent facts.</li>
-          <li><b>Forward DCF.</b> The agent picks explicit drivers (units, pricing, margins, capex, dilution); Python runs ten periods for Bear, Base, Bull and a no-improvement case, plus forward P/E and EV/FCF three years out.</li>
-          <li><b>Ask the filings.</b> Retrieval over every stored filing, answered by Claude with citations back to the source passage.</li>
-          <li><b>Screens.</b> About 500 quality businesses checked weekly for Price/FCF and EV/FCF below 10×.</li>
-        </ul>
-        <div class="stats">
-          <div class="stat"><div class="v">367</div><div class="l">offline tests, no paid calls</div></div>
-          <div class="stat"><div class="v">~15 min</div><div class="l">per full research run, agents in parallel</div></div>
-          <div class="stat"><div class="v">$0</div><div class="l">API cost: runs on a Claude subscription via the CLI</div></div>
-        </div>
-        <div class="lesson"><b>What went wrong:</b> early runs produced made-up citations, and replays of the same company gave Bull values from $0 to $38 because the model chose the assumptions. Exact-quote validation rejected 29 responses; the output is now presented as a range from stated assumptions, not a price target.</div>
-        <div class="stack">Python · Claude Haiku via Claude Code CLI · SQLite FTS5 + vectors · SEC EDGAR/XBRL · Streamlit · Altair</div>
-        <div class="actions">
-          <a class="btn primary" href="demo/agentic-valuation/">Open live snapshot</a>
-          <a class="btn" href="samples/TPB_memo.html">Read a sample memo</a>
-          <a class="btn" href="https://github.com/DevRobi/agentic-valuation">Code</a>
-        </div>
-      </div>
-      <div class="shots">
-        <a href="assets/img/av_results.jpg"><img src="assets/img/av_results.jpg" alt="Agentic Valuation results table with Bear, Base and Bull values" loading="lazy"></a>
-        <div class="row">
-          <a href="assets/img/av_research.jpg"><img src="assets/img/av_research.jpg" alt="Research page" loading="lazy"></a>
-          <a href="assets/img/av_quality.jpg"><img src="assets/img/av_quality.jpg" alt="Quality screen below 10x FCF" loading="lazy"></a>
-        </div>
-        <div class="cap">Results table ranked by Base-case upside · research launcher · quality screen below 10× FCF.</div>
-      </div>
-    </div>
-  </section>
+<section id="tearsheets">
+  <h2>Equity Tear Sheets</h2>
+  <p class="links"><a href="demo/tearsheets/">Live snapshot</a><a href="demo/tearsheets/best-ideas/">13F best ideas</a><a href="https://github.com/DevRobi/equity-tearsheets">Source code</a></p>
+  <p>A one-page tear sheet for any SEC filer, in the spirit of the Value Line page, computed from the company's XBRL filings rather than a data vendor. It shows about forty ratios, ten-year trends, the as-filed statements, buyback history and cash conversion.</p>
+  <ul>
+    <li>A valuation range that sets a discounted cash flow model next to the company's own ten-year P/E, P/FCF and EV/EBIT history, a reverse DCF and the 52-week range.</li>
+    <li>Eleven consistency checks on the inputs, including currency, whether the balance sheet balances and whether share counts agree. If one fails, the valuation is hidden.</li>
+    <li>A best-ideas page that pools the latest 13F filings of eleven managers and ranks every position by its share of that manager's portfolio, with new and increased positions listed separately.</li>
+  </ul>
+  <figure>
+    <a href="assets/img/vl_tearsheet.jpg"><img src="assets/img/vl_tearsheet.jpg" alt="Costco tear sheet" loading="lazy"></a>
+    <figcaption>Costco tear sheet.</figcaption>
+  </figure>
+  <div class="pair">
+    <figure><a href="assets/img/vl_football.jpg"><img src="assets/img/vl_football.jpg" alt="Valuation range and data checks" loading="lazy"></a><figcaption>Valuation range and input checks.</figcaption></figure>
+    <figure><a href="assets/img/vl_best_ideas.jpg"><img src="assets/img/vl_best_ideas.jpg" alt="Best ideas from 13F filings" loading="lazy"></a><figcaption>Positions from eleven managers' 13F filings.</figcaption></figure>
+  </div>
+  <p class="stack">Python, FastAPI, SQLite, SEC EDGAR, Next.js, TypeScript, Recharts. About 10,000 companies in the local database.</p>
+</section>
 
-  <!-- 2 · Tear sheets -->
-  <section class="project" id="tearsheets">
-    <div class="phead">
-      <div>
-        <div class="kicker">Project 2 · FastAPI, Next.js, SEC XBRL</div>
-        <h2>Equity Tear Sheets</h2>
-        <p class="pitch">A Value Line-style one-page tear sheet for any SEC filer, computed from XBRL filings. It values the company several ways and refuses to show a valuation when the inputs fail its data checks.</p>
-        <ul class="does">
-          <li><b>Tear sheet.</b> About 40 ratios, 10-year trends, as-filed statements, buyback history and cash conversion.</li>
-          <li><b>Valuation football field.</b> Bear, Base and Bull DCF, the company's own 10-year P/E, P/FCF and EV/EBIT ranges, a reverse DCF and the 52-week range.</li>
-          <li><b>Data-quality panel.</b> 11 sanity checks (currency mismatch, balance sheet that doesn't balance, share counts, stale filings). If any fails, the valuation is hidden.</li>
-          <li><b>Superinvestor best ideas.</b> Latest 13Fs of 11 managers pooled and ranked by position size, with NEW and ADD moves quarter over quarter.</li>
-        </ul>
-        <div class="stats">
-          <div class="stat"><div class="v">~10k</div><div class="l">SEC filers in the local fundamentals database</div></div>
-          <div class="stat"><div class="v">370</div><div class="l">13F positions ranked across 11 managers</div></div>
-          <div class="stat"><div class="v">58</div><div class="l">backend tests</div></div>
-        </div>
-        <div class="lesson"><b>What went wrong:</b> the TTM diluted share count was 4× too high because four quarters were summed instead of averaged, and foreign filers mixed local-currency statements with USD prices (TSM showed a 2× P/E). A share-count sanity check and a currency check now catch both on every ticker.</div>
-        <div class="stack">Python · FastAPI · SQLite · EdgarTools · SEC EDGAR · OpenFIGI · Next.js 14 · TypeScript · Tailwind · Recharts</div>
-        <div class="actions">
-          <a class="btn primary" href="demo/tearsheets/">Open live snapshot</a>
-          <a class="btn" href="demo/tearsheets/best-ideas/">13F best ideas</a>
-          <a class="btn" href="https://github.com/DevRobi/equity-tearsheets">Code</a>
-        </div>
-      </div>
-      <div class="shots">
-        <a href="assets/img/vl_tearsheet.jpg"><img src="assets/img/vl_tearsheet.jpg" alt="Costco tear sheet" loading="lazy"></a>
-        <div class="row">
-          <a href="assets/img/vl_football.jpg"><img src="assets/img/vl_football.jpg" alt="Valuation football field" loading="lazy"></a>
-          <a href="assets/img/vl_best_ideas.jpg"><img src="assets/img/vl_best_ideas.jpg" alt="Superinvestor best ideas from 13F filings" loading="lazy"></a>
-        </div>
-        <div class="cap">Costco tear sheet · valuation section · superinvestor best ideas from 13F filings.</div>
-      </div>
-    </div>
-  </section>
+<section id="dilution">
+  <h2>SEC Dilution Tracker</h2>
+  <p class="links"><a href="demo/dilution/">Live snapshot</a><a href="https://github.com/DevRobi/sec-dilution-tracker">Source code</a></p>
+  <p>Share-count history and buyback and dilution rankings for more than 3,400 US companies, built from SEC filings. For individual companies, a language model extracts at-the-market programs, shelf registrations, warrants and direct offerings from prospectuses and current reports, and links each figure to the sentence it came from.</p>
+  <ul>
+    <li>Rankings over one to ten years, adjusted for stock splits, with SPACs excluded.</li>
+    <li>Active and potential dilution for each company, with the source quote for every number.</li>
+    <li>A thirty-check audit of the data for duplicates, implausible jumps, unadjusted splits and stale feeds.</li>
+  </ul>
+  <figure>
+    <a href="assets/img/dil_ticker.jpg"><img src="assets/img/dil_ticker.jpg" alt="Share-count history and dilution summary" loading="lazy"></a>
+    <figcaption>Split-adjusted share count and dilution summary for Sidus Space.</figcaption>
+  </figure>
+  <div class="pair">
+    <figure><a href="assets/img/dil_rankings.jpg"><img src="assets/img/dil_rankings.jpg" alt="Buyback and dilution rankings" loading="lazy"></a><figcaption>Buyback and dilution rankings.</figcaption></figure>
+    <figure><a href="assets/img/dil_quality.jpg"><img src="assets/img/dil_quality.jpg" alt="Data audit" loading="lazy"></a><figcaption>Data audit.</figcaption></figure>
+  </div>
+  <p class="stack">Python, FastAPI, SQLAlchemy, Docling, language models, Next.js, React, Recharts. 94 tests.</p>
+</section>
 
-  <!-- 3 · Dilution -->
-  <section class="project" id="dilution">
-    <div class="phead">
-      <div>
-        <div class="kicker">Project 3 · FastAPI, LLM extraction, Next.js</div>
-        <h2>SEC Dilution Tracker</h2>
-        <p class="pitch">Share-count history and buyback or dilution rankings for 3,400+ US companies, plus LLM extraction of ATM programs, shelf registrations, warrants and direct offerings, each linked to the sentence it came from.</p>
-        <ul class="does">
-          <li><b>Rankings.</b> 1 to 10-year buyback and dilution rankings, split-adjusted, with SPACs excluded.</li>
-          <li><b>Per-company dilution.</b> Active and potential dilution parsed from 424B, S-3, 8-K and 6-K filings, with the source quote for every number.</li>
-          <li><b>30-check data-quality audit.</b> Duplicates, implausible jumps, unadjusted splits, stale feeds, and capacity that doesn't reconcile.</li>
-        </ul>
-        <div class="stats">
-          <div class="stat"><div class="v">3,400+</div><div class="l">companies with share-count history</div></div>
-          <div class="stat"><div class="v">30</div><div class="l">data-quality checks</div></div>
-          <div class="stat"><div class="v">94</div><div class="l">tests</div></div>
-        </div>
-        <div class="lesson"><b>What went wrong:</b> the audit found that 20 of the top 50 "buybacks" were really stock splits or units errors, and an LLM misread 2,349,675 warrants as 2,339,675, creating a duplicate offering. Rankings are now split-adjusted and every extracted number is verified against its source quote.</div>
-        <div class="stack">Python · FastAPI · SQLAlchemy · SQLite/Postgres · Docling · LLMs · Next.js 16 · React 19 · Recharts · Docker</div>
-        <div class="actions">
-          <a class="btn primary" href="demo/dilution/">Open live snapshot</a>
-          <a class="btn" href="https://github.com/DevRobi/sec-dilution-tracker">Code</a>
-        </div>
-      </div>
-      <div class="shots">
-        <a href="assets/img/dil_ticker.jpg"><img src="assets/img/dil_ticker.jpg" alt="SIDU dilution analysis and share-count history" loading="lazy"></a>
-        <div class="row">
-          <a href="assets/img/dil_rankings.jpg"><img src="assets/img/dil_rankings.jpg" alt="Buyback and dilution rankings" loading="lazy"></a>
-          <a href="assets/img/dil_quality.jpg"><img src="assets/img/dil_quality.jpg" alt="Data-quality audit" loading="lazy"></a>
-        </div>
-        <div class="cap">Split-adjusted share history and AI dilution summary · rankings · data-quality audit.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 · Market Desk -->
-  <section class="project" id="market-desk">
-    <div class="phead">
-      <div>
-        <div class="kicker">Project 4 · Python, DuckDB, Streamlit</div>
-        <h2>Market Desk</h2>
-        <p class="pitch">An equity-focused morning dashboard with a separate macro chart book, built on a vendor-file to DuckDB pipeline that checks every feed before it is used, and an automated end-of-day report.</p>
-        <ul class="does">
-          <li><b>Portfolio and watchlist.</b> Positions in any currency, day and unrealized P&amp;L, and 10, 50 and 200-day moving-average charts with trend and golden or death cross flags.</li>
-          <li><b>Macro chart book.</b> 137 charts across 12 themes (Fed and liquidity, curve, inflation, labour, credit, dollar, commodities) from FRED and market data, with recession shading and a 10-year percentile scorecard.</li>
-          <li><b>Data checks.</b> Late, incomplete and inconsistent feeds are flagged against each series' own release schedule.</li>
-        </ul>
-        <div class="stats">
-          <div class="stat"><div class="v">137</div><div class="l">macro charts in 12 themes</div></div>
-          <div class="stat"><div class="v">83</div><div class="l">FRED series, 127k observations</div></div>
-          <div class="stat"><div class="v">47</div><div class="l">tests, offline</div></div>
-        </div>
-        <div class="lesson"><b>What went wrong:</b> Yahoo served one day of history for the CSI 300 and my first completeness check passed it. A history-depth check now catches it, and FRED freshness is judged per series, since a monthly release is not "late" after a week.</div>
-        <div class="stack">Python · DuckDB · pandas · FRED API · yfinance · Streamlit · Altair · Jinja</div>
-        <div class="actions">
-          <a class="btn primary" href="demo/market-desk/">Open live snapshot</a>
-          <a class="btn" href="https://github.com/DevRobi/market-desk">Code</a>
-        </div>
-      </div>
-      <div class="shots">
-        <a href="assets/img/md_charts.jpg"><img src="assets/img/md_charts.jpg" alt="Portfolio moving-average charts" loading="lazy"></a>
-        <div class="row">
-          <a href="assets/img/md_macro.jpg"><img src="assets/img/md_macro.jpg" alt="Macro scorecard" loading="lazy"></a>
-          <a href="assets/img/md_desk.jpg"><img src="assets/img/md_desk.jpg" alt="Equity desk" loading="lazy"></a>
-        </div>
-        <div class="cap">Moving-average charts for holdings and watchlist · macro scorecard · equity desk.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="checks">
-    <h2>Things I check before I trust a number</h2>
-    <p class="sub">Building these taught me that the most valuable code is often the check, not the feature.</p>
-    <div class="grid3">
-      <div class="note"><div class="n">20 of 50</div>top "buybacks" in my first dilution ranking crossed an unadjusted stock split or a units error. They were not buybacks.</div>
-      <div class="note"><div class="n">4× too high</div>TTM diluted share count in the tear sheets: four quarters were summed instead of averaged. A share-count check now runs on every ticker.</div>
-      <div class="note"><div class="n">29 rejected</div>research-agent responses whose "quotes" were not in the source filing. Exact-match validation keeps the memos honest.</div>
-    </div>
-  </section>
-
-  <section class="how">
-    <div>
-      <h2>How I build</h2>
-      <p>Claude Code is my main tool. I write the spec and the checks, let the agent draft, then review, run and test everything before I rely on it.</p>
-      <p>Every project has a test suite that runs offline in seconds, logs to files, and keeps raw inputs separate from cleaned data.</p>
-    </div>
-    <div>
-      <h2>About these snapshots</h2>
-      <p>The apps run on my own machine against SEC, FRED and market data. Each "live snapshot" is the real frontend code, built as a static site and fed a frozen copy of that data, so actions that need the backend or an AI model are switched off.</p>
-      <p>Nothing here is investment advice.</p>
-    </div>
-  </section>
-</main>
+<section id="market-desk">
+  <h2>Market Desk</h2>
+  <p class="links"><a href="demo/market-desk/">Live snapshot</a><a href="https://github.com/DevRobi/market-desk">Source code</a></p>
+  <p>The dashboard I open each morning. Market and economic data flow from vendor files into a DuckDB database, and each feed is checked for lateness and completeness against its own release schedule before it is used. An end-of-day report is produced automatically.</p>
+  <ul>
+    <li>Holdings in any currency with daily and unrealized profit and loss, and 10, 50 and 200-day moving-average charts for every holding and watchlist name.</li>
+    <li>A macro chart book of 137 charts in twelve themes, from Federal Reserve liquidity and the yield curve to inflation, labour, credit and commodities, using 83 FRED series, with recessions shaded and each reading placed in its ten-year range.</li>
+  </ul>
+  <figure>
+    <a href="assets/img/md_charts.jpg"><img src="assets/img/md_charts.jpg" alt="Moving-average charts" loading="lazy"></a>
+    <figcaption>Moving averages for holdings and the watchlist.</figcaption>
+  </figure>
+  <div class="pair">
+    <figure><a href="assets/img/md_macro.jpg"><img src="assets/img/md_macro.jpg" alt="Macro scorecard" loading="lazy"></a><figcaption>Macro scorecard.</figcaption></figure>
+    <figure><a href="assets/img/md_desk.jpg"><img src="assets/img/md_desk.jpg" alt="Equity desk" loading="lazy"></a><figcaption>Indices, sectors and holdings.</figcaption></figure>
+  </div>
+  <p class="stack">Python, DuckDB, pandas, FRED, Streamlit, Altair. 48 tests.</p>
+</section>
 
 <footer>
-  <div class="wrap">
-    <span>Robert Devenyi · Carnegie Mellon University</span>
-    <span><a href="https://github.com/DevRobi">github.com/DevRobi</a> · <a href="mailto:rdevenyi@andrew.cmu.edu">rdevenyi@andrew.cmu.edu</a></span>
-  </div>
+  <p>The applications run on my own computer against SEC, FRED and market data. The live snapshots are the same front ends built as static sites with a copy of that data, so features that need a server or a language model are switched off. A snapshot of a Python application takes about fifteen seconds to start the first time.</p>
+  <p>Nothing on this site is investment advice.</p>
 </footer>
 
+</div>
 <div class="lb" id="lb"><img alt=""></div>
 <script>
-  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
-  document.querySelectorAll('.shots a').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault(); lbImg.src = a.getAttribute('href'); lbImg.alt = a.querySelector('img').alt; lb.classList.add('on');
+  const lb = document.getElementById('lb'), img = lb.querySelector('img');
+  document.querySelectorAll('figure a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); img.src = a.getAttribute('href'); lb.classList.add('on');
   }));
   lb.addEventListener('click', () => lb.classList.remove('on'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });

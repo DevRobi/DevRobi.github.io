@@ -1,0 +1,24 @@
+{"type":"status","phase":"universe","message":"Loading ticker universe\u2026","market":"sec"}
+{"type":"meta","universe_size":9254,"scanned_size":9254,"strategy":{"slug":"quality_below_200dma","name":"Quality below 200 DMA","lineage":"Quality + technical pullback","description":"Same discipline as the Late Buffett / Munger / Li Lu quality compounder screen, but only names whose last adjusted close sits under its 200-day simple moving average.","filters":[{"field":"roic","cmp":">=","threshold":0.15,"label":"ROIC >= 15%","description":"High returns on reinvested capital"},{"field":"roe","cmp":">=","threshold":0.15,"label":"ROE >= 15%","description":"Shareholder capital earns attractive returns"},{"field":"fcf_margin","cmp":">=","threshold":0.1,"label":"FCF Margin >= 10%","description":"Business converts sales into owner earnings"},{"field":"fcf_to_ni","cmp":">=","threshold":0.7,"label":"FCF / Net Income >= 70%","description":"Accounting earnings show up as cash"},{"field":"revenue_3y","cmp":">=","threshold":0.04,"label":"Revenue 3y CAGR >= 4%","description":"Still has a compounding runway"},{"field":"moat_score","cmp":">=","threshold":60,"label":"Moat score >= 60","description":"Durable competitive position"},{"field":"p_fcf","cmp":"<=","threshold":35,"label":"P/FCF <= 35x","description":"Fair price discipline"},{"field":"market_cap","cmp":">=","threshold":1000000000.0,"label":"Market cap >= $1B","description":"Default liquidity floor"},{"field":"price_to_sma200","cmp":"<","threshold":1.0,"label":"Price below 200 DMA","description":"Adjusted close under the 200-day SMA (Yahoo history)."}],"notes":["200 DMA uses Yahoo split/dividend-adjusted daily closes; fundamentals stay filing-based for SEC names.","International rows use Yahoo-only fundamentals plus a TTM-based moat-style heuristic score."],"has_scorer":true,"filter_combine":"all"},"overrides":{},"only_net_cash":false,"has_scorer":false,"market":"sec","sources":{"sec":"db"}}
+{"type":"progress","processed":0,"total":9254}
+{"type":"status","phase":"scan","market":"sec","message":"Screening 9,254 cached rows from the local database\u2026"}
+{"type":"progress","processed":500,"total":9254}
+{"type":"progress","processed":1000,"total":9254}
+{"type":"progress","processed":1500,"total":9254}
+{"type":"progress","processed":2000,"total":9254}
+{"type":"progress","processed":2500,"total":9254}
+{"type":"progress","processed":3000,"total":9254}
+{"type":"progress","processed":3500,"total":9254}
+{"type":"progress","processed":4000,"total":9254}
+{"type":"progress","processed":4500,"total":9254}
+{"type":"progress","processed":5000,"total":9254}
+{"type":"progress","processed":5500,"total":9254}
+{"type":"progress","processed":6000,"total":9254}
+{"type":"progress","processed":6500,"total":9254}
+{"type":"progress","processed":7000,"total":9254}
+{"type":"progress","processed":7500,"total":9254}
+{"type":"progress","processed":8000,"total":9254}
+{"type":"progress","processed":8500,"total":9254}
+{"type":"progress","processed":9000,"total":9254}
+{"type":"progress","processed":9254,"total":9254}
+{"type":"done","scanned_size":9254,"matches":0}

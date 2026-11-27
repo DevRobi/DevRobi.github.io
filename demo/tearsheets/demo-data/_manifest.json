@@ -1,0 +1,86 @@
+{
+  "recorded_at": "2026-11-27",
+  "tickers": [
+    {
+      "ticker": "COST",
+      "name": "COSTCO WHOLESALE CORP /NEW"
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Apple Inc."
+    },
+    {
+      "ticker": "MSFT",
+      "name": "MICROSOFT CORP"
+    },
+    {
+      "ticker": "GOOGL",
+      "name": "Alphabet Inc."
+    },
+    {
+      "ticker": "BRK-B",
+      "name": "BERKSHIRE HATHAWAY INC"
+    },
+    {
+      "ticker": "META",
+      "name": "Meta Platforms, Inc."
+    },
+    {
+      "ticker": "V",
+      "name": "VISA INC."
+    },
+    {
+      "ticker": "MA",
+      "name": "Mastercard Inc"
+    },
+    {
+      "ticker": "AMZN",
+      "name": "AMAZON COM INC"
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA CORP"
+    },
+    {
+      "ticker": "TSM",
+      "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD"
+    },
+    {
+      "ticker": "KO",
+      "name": "COCA COLA CO"
+    }
+  ],
+  "screens": [
+    "magic_formula",
+    "buffett_moat",
+    "lynch_gamp",
+    "lynch_peg",
+    "deep_value",
+    "dividend_growth",
+    "buffett_7x_ebit",
+    "net_net",
+    "pabrai_fcf_price",
+    "spinoffs",
+    "hedge_fund_ideas_q4_2025",
+    "quality_compounder",
+    "quality_below_200dma",
+    "li_lu_compounder",
+    "charlie_quality"
+  ],
+  "investors": [
+    "berkshire-hathaway",
+    "pershing-square",
+    "tci",
+    "duquesne",
+    "himalaya",
+    "daily-journal",
+    "baupost",
+    "gotham",
+    "dalal-street",
+    "appaloosa",
+    "oaktree",
+    "aquamarine",
+    "soros"
+  ],
+  "note": "Frozen API responses for the static demo; see scripts/record_demo.py."
+}

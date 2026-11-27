@@ -1,0 +1,24 @@
+{"type":"status","phase":"universe","message":"Loading ticker universe\u2026","market":"sec"}
+{"type":"meta","universe_size":9254,"scanned_size":9254,"strategy":{"slug":"li_lu_compounder","name":"Li Lu \u2014 Long-term Compounder","lineage":"Li Lu / Himalaya Capital","description":"Durable, high-ROIC businesses run by honest owner-operators, bought at a reasonable price. Emphasizes moat durability and cash generation over raw growth.","filters":[{"field":"roic","cmp":">=","threshold":0.15,"label":"ROIC \u2265 15%","description":"Consistent ROIC above cost of capital"},{"field":"fcf_to_ni","cmp":">=","threshold":0.7,"label":"FCF / Net Income \u2265 70%","description":"Earnings convert to cash"},{"field":"revenue_3y","cmp":">=","threshold":0.05,"label":"Revenue 3y CAGR \u2265 5%","description":"Business is still growing"},{"field":"p_fcf","cmp":"<=","threshold":40,"label":"P/FCF \u2264 40\u00d7","description":"Sanity check on price"},{"field":"moat_score","cmp":">=","threshold":55,"label":"Moat score \u2265 55","description":"Heuristic moat durability"}],"notes":["Quantitative filters are a starting point, not the whole story.","Moat score is a heuristic; always read the 10-K before acting."],"has_scorer":true,"filter_combine":"all"},"overrides":{},"only_net_cash":false,"has_scorer":false,"market":"sec","sources":{"sec":"db"}}
+{"type":"progress","processed":0,"total":9254}
+{"type":"status","phase":"scan","market":"sec","message":"Screening 9,254 cached rows from the local database\u2026"}
+{"type":"progress","processed":500,"total":9254}
+{"type":"progress","processed":1000,"total":9254}
+{"type":"progress","processed":1500,"total":9254}
+{"type":"progress","processed":2000,"total":9254}
+{"type":"progress","processed":2500,"total":9254}
+{"type":"progress","processed":3000,"total":9254}
+{"type":"progress","processed":3500,"total":9254}
+{"type":"progress","processed":4000,"total":9254}
+{"type":"progress","processed":4500,"total":9254}
+{"type":"progress","processed":5000,"total":9254}
+{"type":"progress","processed":5500,"total":9254}
+{"type":"progress","processed":6000,"total":9254}
+{"type":"progress","processed":6500,"total":9254}
+{"type":"progress","processed":7000,"total":9254}
+{"type":"progress","processed":7500,"total":9254}
+{"type":"progress","processed":8000,"total":9254}
+{"type":"progress","processed":8500,"total":9254}
+{"type":"progress","processed":9000,"total":9254}
+{"type":"progress","processed":9254,"total":9254}
+{"type":"done","scanned_size":9254,"matches":0}

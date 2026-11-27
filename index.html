@@ -28,13 +28,15 @@
   nav.toc span { color: var(--muted); }
   section { margin-top: 64px; }
   h2 { font-size: 26px; font-weight: normal; margin: 0 0 4px; }
+  h3 { font-size: 19px; font-weight: normal; margin: 36px 0 6px; }
+  h3 + p { margin-bottom: 0; }
   .links { font: 15px/1.6 var(--sans); margin: 0 0 20px; }
   .links a { margin-right: 18px; }
   section p { margin: 0 0 14px; }
   section ul { margin: 0 0 18px; padding-left: 22px; }
   section li { margin: 6px 0; }
   figure { margin: 24px 0 10px; }
-  figure a { display: block; border: 1px solid var(--rule); line-height: 0; }
+  figure > a { display: block; border: 1px solid var(--rule); line-height: 0; }
   figure img { width: 100%; height: auto; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
   .pair figure { margin: 0; }
@@ -77,21 +79,33 @@
 <section id="agentic-equity-research">
   <h2>Agentic Equity Research</h2>
   <p class="links"><a href="demo/agentic-equity-research/">Live snapshot</a><a href="samples/TPB_memo.html">Sample memo (TPB)</a><a href="https://github.com/DevRobi/agentic-equity-research">Source code</a></p>
-  <p>Given a ticker, a Claude agent collects the company's SEC filings, reads each one into dated notes, runs follow-up searches and writes an eleven-section investment memo. Every quoted fact must match the downloaded filing word for word; quotes that cannot be found are rejected. The model chooses the operating drivers, such as units, pricing, margins, capital expenditure and dilution, and Python computes the valuation from them.</p>
-  <ul>
-    <li>A ten-year discounted cash flow model for bear, base and bull cases plus a no-improvement case, with forward P/E and EV/FCF three years out.</li>
-    <li>A question-and-answer page over every stored filing, where each answer cites the passage it relies on.</li>
-    <li>A weekly screen of about 500 quality businesses for price to free cash flow below ten times.</li>
-    <li>Research runs in parallel and takes about fifteen minutes per company. It runs on a Claude subscription through the command-line client, so a run has no per-call API cost.</li>
-  </ul>
-  <figure>
-    <a href="assets/img/av_results.jpg"><img src="assets/img/av_results.jpg" alt="Results table of researched companies with bear, base and bull values" loading="lazy"></a>
-    <figcaption>Researched companies ranked by base-case value against price. Selecting a row opens its memo.</figcaption>
-  </figure>
-  <div class="pair">
-    <figure><a href="assets/img/av_research.jpg"><img src="assets/img/av_research.jpg" alt="Research page" loading="lazy"></a><figcaption>Starting a research run.</figcaption></figure>
-    <figure><a href="assets/img/av_quality.jpg"><img src="assets/img/av_quality.jpg" alt="Quality screen" loading="lazy"></a><figcaption>Quality businesses below ten times free cash flow.</figcaption></figure>
-  </div>
+  <p>Given a ticker, a Claude agent collects the company's SEC filings, reads each one into dated notes, runs follow-up searches and writes an eleven-section investment memo. Every quoted fact must match the downloaded filing word for word; quotes that cannot be found are rejected. The model chooses the operating drivers, such as units, pricing, margins, capital expenditure and dilution, and Python computes a ten-year discounted cash flow for bear, base and bull cases plus a no-improvement case. A run takes about fifteen minutes and uses a Claude subscription through the command-line client, so it has no per-call API cost.</p>
+  <p>The application has five tabs. Each one is shown below as it appears in the live snapshot.</p>
+  <h3>Research</h3>
+  <p>Paste a list of tickers and the agent researches them in parallel. The snapshot lists the runs it contains instead, since it cannot call Claude. <a href="demo/agentic-equity-research/?tab=research">Open this tab</a></p>
+  <figure><a href="assets/img/aer_research.jpg"><img src="assets/img/aer_research.jpg" alt="Research tab" loading="lazy"></a></figure>
+
+  <h3>Results</h3>
+  <p>Every finished memo, grouped by date and ranked by base-case value against the price. Selecting a row opens the full memo with its scenarios, cash-flow paths and verified citations. <a href="demo/agentic-equity-research/?tab=results">Open this tab</a></p>
+  <figure><a href="assets/img/aer_results.jpg"><img src="assets/img/aer_results.jpg" alt="Results tab" loading="lazy"></a></figure>
+
+  <figure><a href="assets/img/aer_memo.jpg"><img src="assets/img/aer_memo.jpg" alt="Turning Point Brands memo" loading="lazy"></a><figcaption>The memo for Turning Point Brands, also available as a <a href="samples/TPB_memo.html">standalone page</a>, alongside <a href="samples/OMER_memo.html">Omeros</a> and <a href="samples/AMRZ_memo.html">Amrize</a>.</figcaption></figure>
+  <h3>Ask the filings</h3>
+  <p>Questions answered from the stored filings. Each answer cites the passages it relies on, and every quotation is checked against the source. The snapshot shows four recorded answers. <a href="demo/agentic-equity-research/?tab=ask">Open this tab</a></p>
+  <figure><a href="assets/img/aer_ask.jpg"><img src="assets/img/aer_ask.jpg" alt="Ask the filings tab" loading="lazy"></a></figure>
+
+  <h3>Primary screeners</h3>
+  <p>My own strategies, computed for about 27,000 listed companies across fifteen markets, with filters for market, country and size. Any row can be sent to research. <a href="demo/agentic-equity-research/?tab=primary_screeners">Open this tab</a></p>
+  <figure><a href="assets/img/aer_primary.jpg"><img src="assets/img/aer_primary.jpg" alt="Primary screeners tab" loading="lazy"></a></figure>
+
+  <h3>Quality screen, inside Primary screeners</h3>
+  <p>A list of about 500 businesses I consider high quality, flagged when price or enterprise value is below ten times free cash flow. <a href="demo/agentic-equity-research/?tab=quality">Open this tab</a></p>
+  <figure><a href="assets/img/aer_quality.jpg"><img src="assets/img/aer_quality.jpg" alt="Quality screen" loading="lazy"></a></figure>
+
+  <h3>Alternative screeners</h3>
+  <p>Classic approaches for comparison, including Graham net-nets, the Magic Formula, Templeton value and a fortress balance sheet screen. <a href="demo/agentic-equity-research/?tab=screeners">Open this tab</a></p>
+  <figure><a href="assets/img/aer_alt.jpg"><img src="assets/img/aer_alt.jpg" alt="Alternative screeners tab" loading="lazy"></a></figure>
+
   <p class="stack">Python, Claude, SQLite with full-text and vector search, SEC EDGAR, Streamlit, Altair. 367 tests.</p>
 </section>
 
@@ -163,7 +177,7 @@
 <div class="lb" id="lb"><img alt=""></div>
 <script>
   const lb = document.getElementById('lb'), img = lb.querySelector('img');
-  document.querySelectorAll('figure a').forEach(a => a.addEventListener('click', e => {
+  document.querySelectorAll('figure > a').forEach(a => a.addEventListener('click', e => {
     e.preventDefault(); img.src = a.getAttribute('href'); lb.classList.add('on');
   }));
   lb.addEventListener('click', () => lb.classList.remove('on'));

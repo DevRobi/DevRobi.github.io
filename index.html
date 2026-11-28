@@ -27,6 +27,10 @@
   header .contact { font: 15px/1.5 var(--sans); color: var(--muted); margin: 0 0 32px; }
   header .contact a { color: var(--muted); }
   .intro p { margin: 0 0 16px; }
+  .tools { font: 15px/1.5 var(--sans); margin: 0 0 28px; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .tools dl { display: grid; grid-template-columns: 150px 1fr; gap: 6px 16px; margin: 0; }
+  .tools dt { color: var(--muted); }
+  .tools dd { margin: 0; }
   nav.toc { font: 15px/1.9 var(--sans); margin: 28px 0 0; padding: 18px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
   nav.toc ol { margin: 0; padding-left: 20px; }
   nav.toc span { color: var(--muted); }
@@ -52,6 +56,8 @@
   .lb.on { display: flex; }
   .lb img { max-width: 100%; max-height: 100%; }
   @media (max-width: 640px) {
+    .tools dl { grid-template-columns: 1fr; gap: 0; }
+    .tools dd { margin: 0 0 8px; }
     header .top { flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
     header .cmu img { height: 14px; }
     body { font-size: 16px; }
@@ -70,6 +76,18 @@
   </div>
   <p class="contact">Carnegie Mellon University, AI with a business minor. <a href="mailto:rdevenyi@andrew.cmu.edu">rdevenyi@andrew.cmu.edu</a>, <a href="https://github.com/DevRobi">github.com/DevRobi</a></p>
 </header>
+
+<section class="tools" aria-label="Tools used">
+  <dl>
+    <dt>Languages</dt><dd>Python, SQL</dd>
+    <dt>Data</dt><dd>pandas, DuckDB, PostgreSQL, SQLite, Parquet</dd>
+    <dt>Dashboards</dt><dd>Streamlit, Altair, Plotly, Next.js with Recharts</dd>
+    <dt>Pipelines and reports</dt><dd>Scheduled daily jobs, checks for late, incomplete or inconsistent data, end-of-day HTML and Excel reports, Excel and CSV imports</dd>
+    <dt>AI</dt><dd>Claude Code as the main coding tool, Claude API, retrieval over filings (RAG), LLM data extraction</dd>
+    <dt>Engineering</dt><dd>git and GitHub, pytest, logging</dd>
+    <dt>Market data</dt><dd>SEC EDGAR and XBRL, 13F filings, FRED, Yahoo Finance, Finnhub, EODHD</dd>
+  </dl>
+</section>
 
 <div class="intro">
   <p>I invest in equities with a fundamental, value-oriented process, and I build software to make that process faster and more reliable. I post my investment ideas on <a href="https://substack.com/@charlie3002">Substack</a>. These tools are helpful in idea generation, research and decision making via data aggregation. These are customized tools for my own research process, with features that legacy platforms are missing, targeting better and faster idea generation and more efficient data aggregation and visualization. These tools enable research insight for much cheaper than legacy platforms (such as Capital IQ or Bloomberg) while implementing novel ideas such as agentic research in the idea generation process. The four tools below cover some parts of the investment process: research and value a company from its filings, check the reported numbers, look at the capital structure, and follow the market every day. Note these projects are still experimental and are under development. Data providers can be customized: EODHD, Finnhub, Quartr, Intrinio, Financial Modeling Prep etc. and combined with public databases such as SEC EDGAR and FRED. The projects mostly use public data sources, and results should be much better once they are integrated with proprietary datasets, news feeds and similar sources. See the screenshots and demo snapshots for examples. All snapshots run as demo users, and the portfolios shown in them are only examples.</p>

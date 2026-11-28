@@ -78,7 +78,7 @@
 
 <section id="agentic-equity-research">
   <h2>Agentic Equity Research</h2>
-  <p class="links"><a href="demo/agentic-equity-research/">Live snapshot</a><a href="samples/TPB_memo.html">Sample memo (TPB)</a><a href="https://github.com/DevRobi/agentic-equity-research">Source code</a></p>
+  <p class="links"><a href="demo/agentic-equity-research/">Live snapshot</a><a href="samples/AMRZ_memo.html">Sample memo (Amrize)</a><a href="https://github.com/DevRobi/agentic-equity-research">Source code</a></p>
   <p>Agentic Equity Research combines quantitative and qualitative screeners with a Claude agent that reads a company's SEC filings, answers questions about them through retrieval (RAG), and builds a bear, base and bull valuation in which every quoted fact must match its source word for word. It is good at spotting extreme mispricings, especially in undercovered micro and small caps, such as B&amp;M Value Retail in January 2026 and Omeros Corporation in June 2026. It can be overly conservative and undervalue companies, and it still struggles where nuanced or original thinking is needed, so the screeners and agentic runs serve as a starting point for further human research.</p>
   <h3>Primary screeners</h3>
   <p>My own strategies, computed for about 27,000 listed companies across fifteen markets, with filters for market, country and size. Examples include quality and growth at a cheap price, businesses before an operating improvement, and buyback kings that are steadily reducing their share count. Any row can be sent to research. <a href="demo/agentic-equity-research/?tab=primary_screeners">Open this tab</a></p>
@@ -97,12 +97,12 @@
   <figure><a href="assets/img/aer_research.jpg"><img src="assets/img/aer_research.jpg" alt="Research tab" loading="lazy"></a></figure>
 
   <h3>Results</h3>
-  <p>Every finished memo, grouped by date and ranked by base-case value against the price. Selecting a row opens the full memo with its scenarios, cash-flow paths and verified citations. <a href="demo/agentic-equity-research/?tab=results">Open this tab</a></p>
+  <p>Every finished memo, grouped by date and ranked by base-case value against the price. The snapshot includes one memo, for Amrize. Selecting a row opens the full memo with its scenarios, cash-flow paths and verified citations. <a href="demo/agentic-equity-research/?tab=results">Open this tab</a></p>
   <figure><a href="assets/img/aer_results.jpg"><img src="assets/img/aer_results.jpg" alt="Results tab" loading="lazy"></a></figure>
 
-  <figure><a href="assets/img/aer_memo.jpg"><img src="assets/img/aer_memo.jpg" alt="Turning Point Brands memo" loading="lazy"></a><figcaption>The memo for Turning Point Brands, also available as a <a href="samples/TPB_memo.html">standalone page</a>, alongside <a href="samples/OMER_memo.html">Omeros</a> and <a href="samples/AMRZ_memo.html">Amrize</a>.</figcaption></figure>
+  <figure><a href="assets/img/aer_memo.jpg"><img src="assets/img/aer_memo.jpg" alt="Amrize memo" loading="lazy"></a><figcaption>The memo for Amrize, also available as a <a href="samples/AMRZ_memo.html">standalone page</a>.</figcaption></figure>
   <h3>Ask the filings</h3>
-  <p>Questions answered from the stored filings. Each answer cites the passages it relies on, and every quotation is checked against the source. The snapshot shows four recorded answers. <a href="demo/agentic-equity-research/?tab=ask">Open this tab</a></p>
+  <p>Questions answered from the stored filings. Each answer cites the passages it relies on, and every quotation is checked against the source. The snapshot shows one recorded answer, about Amrize. <a href="demo/agentic-equity-research/?tab=ask">Open this tab</a></p>
   <figure><a href="assets/img/aer_ask.jpg"><img src="assets/img/aer_ask.jpg" alt="Ask the filings tab" loading="lazy"></a></figure>
 
   <p class="stack">Python, Claude, SQLite with full-text and vector search, SEC EDGAR, Streamlit, Altair. 367 tests.</p>

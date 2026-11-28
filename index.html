@@ -19,6 +19,10 @@
   a { color: var(--link); text-underline-offset: 2px; }
   a:hover { color: #0d2f5c; }
   .page { max-width: 760px; margin: 0 auto; padding: 64px 24px 80px; }
+  header .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 6px; }
+  header .top h1 { margin: 0; }
+  header .cmu { display: block; flex: none; line-height: 0; }
+  header .cmu img { height: 18px; width: auto; display: block; }
   header h1 { font-size: 34px; font-weight: normal; margin: 0 0 6px; letter-spacing: -0.01em; }
   header .contact { font: 15px/1.5 var(--sans); color: var(--muted); margin: 0 0 32px; }
   header .contact a { color: var(--muted); }
@@ -48,6 +52,8 @@
   .lb.on { display: flex; }
   .lb img { max-width: 100%; max-height: 100%; }
   @media (max-width: 640px) {
+    header .top { flex-direction: column-reverse; align-items: flex-start; gap: 12px; }
+    header .cmu img { height: 14px; }
     body { font-size: 16px; }
     .page { padding-top: 40px; }
     .pair { grid-template-columns: 1fr; }
@@ -58,7 +64,10 @@
 <div class="page">
 
 <header>
-  <h1>Robert Devenyi</h1>
+  <div class="top">
+    <h1>Robert Devenyi</h1>
+    <a class="cmu" href="https://www.cmu.edu/"><img src="assets/img/cmu_wordmark.svg" alt="Carnegie Mellon University" width="202" height="18"></a>
+  </div>
   <p class="contact">Carnegie Mellon University, AI with a business minor. <a href="mailto:rdevenyi@andrew.cmu.edu">rdevenyi@andrew.cmu.edu</a>, <a href="https://github.com/DevRobi">github.com/DevRobi</a></p>
 </header>
 

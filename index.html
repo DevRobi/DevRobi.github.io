@@ -79,8 +79,19 @@
 <section id="agentic-equity-research">
   <h2>Agentic Equity Research</h2>
   <p class="links"><a href="demo/agentic-equity-research/">Live snapshot</a><a href="samples/TPB_memo.html">Sample memo (TPB)</a><a href="https://github.com/DevRobi/agentic-equity-research">Source code</a></p>
-  <p>Given a ticker, a Claude agent collects the company's SEC filings, reads each one into dated notes, runs follow-up searches and writes an eleven-section investment memo. Every quoted fact must match the downloaded filing word for word; quotes that cannot be found are rejected. The model chooses the operating drivers, such as units, pricing, margins, capital expenditure and dilution, and Python computes a ten-year discounted cash flow for bear, base and bull cases plus a no-improvement case. A run takes about fifteen minutes and uses a Claude subscription through the command-line client, so it has no per-call API cost.</p>
-  <p>The application has five tabs. Each one is shown below as it appears in the live snapshot.</p>
+  <p>Agentic Equity Research combines quantitative and qualitative screeners with a Claude agent that reads a company's SEC filings, answers questions about them through retrieval (RAG), and builds a bear, base and bull valuation in which every quoted fact must match its source word for word. It is good at spotting extreme mispricings, especially in undercovered micro and small caps, such as B&amp;M Value Retail in January 2026 and Omeros Corporation in June 2026. It can be overly conservative and undervalue companies, and it still struggles where nuanced or original thinking is needed, so the screeners and agentic runs serve as a starting point for further human research.</p>
+  <h3>Primary screeners</h3>
+  <p>My own strategies, computed for about 27,000 listed companies across fifteen markets, with filters for market, country and size. Any row can be sent to research. <a href="demo/agentic-equity-research/?tab=primary_screeners">Open this tab</a></p>
+  <figure><a href="assets/img/aer_primary.jpg"><img src="assets/img/aer_primary.jpg" alt="Primary screeners tab" loading="lazy"></a></figure>
+
+  <h3>Quality screen, inside Primary screeners</h3>
+  <p>A list of about 500 businesses I consider high quality, flagged when price or enterprise value is below ten times free cash flow. <a href="demo/agentic-equity-research/?tab=quality">Open this tab</a></p>
+  <figure><a href="assets/img/aer_quality.jpg"><img src="assets/img/aer_quality.jpg" alt="Quality screen" loading="lazy"></a></figure>
+
+  <h3>Alternative screeners</h3>
+  <p>Classic approaches for comparison, including Graham net-nets, the Magic Formula, Templeton value and a fortress balance sheet screen. <a href="demo/agentic-equity-research/?tab=screeners">Open this tab</a></p>
+  <figure><a href="assets/img/aer_alt.jpg"><img src="assets/img/aer_alt.jpg" alt="Alternative screeners tab" loading="lazy"></a></figure>
+
   <h3>Research</h3>
   <p>Paste a list of tickers and the agent researches them in parallel. The snapshot lists the runs it contains instead, since it cannot call Claude. <a href="demo/agentic-equity-research/?tab=research">Open this tab</a></p>
   <figure><a href="assets/img/aer_research.jpg"><img src="assets/img/aer_research.jpg" alt="Research tab" loading="lazy"></a></figure>
@@ -93,18 +104,6 @@
   <h3>Ask the filings</h3>
   <p>Questions answered from the stored filings. Each answer cites the passages it relies on, and every quotation is checked against the source. The snapshot shows four recorded answers. <a href="demo/agentic-equity-research/?tab=ask">Open this tab</a></p>
   <figure><a href="assets/img/aer_ask.jpg"><img src="assets/img/aer_ask.jpg" alt="Ask the filings tab" loading="lazy"></a></figure>
-
-  <h3>Primary screeners</h3>
-  <p>My own strategies, computed for about 27,000 listed companies across fifteen markets, with filters for market, country and size. Any row can be sent to research. <a href="demo/agentic-equity-research/?tab=primary_screeners">Open this tab</a></p>
-  <figure><a href="assets/img/aer_primary.jpg"><img src="assets/img/aer_primary.jpg" alt="Primary screeners tab" loading="lazy"></a></figure>
-
-  <h3>Quality screen, inside Primary screeners</h3>
-  <p>A list of about 500 businesses I consider high quality, flagged when price or enterprise value is below ten times free cash flow. <a href="demo/agentic-equity-research/?tab=quality">Open this tab</a></p>
-  <figure><a href="assets/img/aer_quality.jpg"><img src="assets/img/aer_quality.jpg" alt="Quality screen" loading="lazy"></a></figure>
-
-  <h3>Alternative screeners</h3>
-  <p>Classic approaches for comparison, including Graham net-nets, the Magic Formula, Templeton value and a fortress balance sheet screen. <a href="demo/agentic-equity-research/?tab=screeners">Open this tab</a></p>
-  <figure><a href="assets/img/aer_alt.jpg"><img src="assets/img/aer_alt.jpg" alt="Alternative screeners tab" loading="lazy"></a></figure>
 
   <p class="stack">Python, Claude, SQLite with full-text and vector search, SEC EDGAR, Streamlit, Altair. 367 tests.</p>
 </section>
